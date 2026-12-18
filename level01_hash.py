@@ -11,40 +11,36 @@ Tujuan belajar:
 Jalankan tes:  python cek_nilai.py 1
 """
 
+
 import hashlib
 import json
 
 
 def sha256_hex(teks: str) -> str:
-    """Kembalikan hash SHA-256 dari `teks` (encoding UTF-8) dalam bentuk heksadesimal (64 karakter)."""
-    return hashlib.sha256(teks.encode()).hexdigest()
+    """Kembalikan hash SHA-256 dari teks."""
+    return hashlib.sha256(teks.encode("utf-8")).hexdigest()
 
 
 def hash_dict(data: dict) -> str:
-    """Hash sebuah dict secara KANONIK.
-
-    Dua dict dengan isi sama tetapi urutan key berbeda harus menghasilkan hash yang sama.
-    Petunjuk: json.dumps(..., sort_keys=True).
-    """
-    string_json = json.dumps(data, sort_keys=True)
-    return sha256_hex(string_json)
+    """Hash sebuah dict secara KANONIK."""
+    teks_json = json.dumps(data, sort_keys=True)
+    return sha256_hex(teks_json)
 
 
 def bit_berbeda(hash_a: str, hash_b: str) -> int:
-    """Hitung jumlah bit yang berbeda antara dua hash heksadesimal (0..256).
-
-    Petunjuk: ubah ke int basis 16, lakukan XOR, lalu hitung jumlah bit '1'.
-    """
-    xor_result = int(hash_a, 16) ^ int(hash_b, 16)
-    return bin(xor_result).count('1')
+    """Menghitung jumlah bit yang berbeda antara dua hash."""
+    angka_a = int(hash_a, 16)
+    angka_b = int(hash_b, 16)
+    hasil_xor = angka_a ^ angka_b
+    return bin(hasil_xor).count("1")
 
 
 def persen_bit_berbeda(teks_a: str, teks_b: str) -> float:
-    """Persentase bit (0..100) yang berbeda antara SHA-256(teks_a) dan SHA-256(teks_b)."""
-    hash1 = sha256_hex(teks_a)
-    hash2 = sha256_hex(teks_b)
-    jumlah_beda = bit_berbeda(hash1, hash2)
-    return (jumlah_beda / 256) * 100
+    """Menghitung persentase bit yang berbeda."""
+    hash_a = sha256_hex(teks_a)
+    hash_b = sha256_hex(teks_b)
+    jumlah_bit = bit_berbeda(hash_a, hash_b)
+    return (jumlah_bit / 256) * 100
 
 
 if __name__ == "__main__":
